@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# raw store dumps and logs stay on this PC; the site only needs web/data.js
+data/
