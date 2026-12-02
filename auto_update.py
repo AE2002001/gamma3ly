@@ -5,6 +5,7 @@ what happened to data/update.log.
 
 A store that fails keeps its previous prices (scrape.py never overwrites on failure).
 """
+import os
 import subprocess
 import sys
 import traceback
@@ -28,7 +29,9 @@ def publish():
     if not (ROOT / ".git").exists():
         return
     def git(*args):
-        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+        # never pop a login window at night: if GitHub needs a new login, the push just fails and is logged
+        env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"}
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, env=env, timeout=300,
                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         print(f"git {' '.join(args)} -> {r.returncode} {(r.stdout + r.stderr).strip()[:300]}")
         return r.returncode

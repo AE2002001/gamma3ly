@@ -3,9 +3,19 @@
 Budget in → every compatible, in-stock build per store (Intel + AMD CPUs, NVIDIA + AMD cards,
 plus "no card" APU builds), optional 120/165/240 Hz monitor taken out of the budget first.
 
+## Website
+- Live: https://ae2002001.github.io/gamma3ly/ — repo https://github.com/AE2002001/gamma3ly (public)
+- GitHub Pages serves the `docs/` folder of `main` (classic branch build, no workflow file: the gh login has no
+  `workflow` scope). Any push to `main` republishes in about a minute.
+- The nightly task commits `docs/data.js` ("Prices YYYY-MM-DD") and pushes with the gh credential helper
+  (`gh auth git-credential`, set by `gh auth setup-git`). If the gh login ever expires the push fails quietly
+  (logged in `data/update.log`) and the site keeps the last prices; fix with `gh auth login`.
+- `data/` (raw store dumps, logs) is git-ignored and stays on this PC.
+
 ## Run
 - Automatic: Windows task **"Haraa PC Builder - update prices"** runs `auto_update.py` with pythonw (no window)
   every day at 00:05; if the PC is off then, it runs as soon as it's on. Log: `data/update.log`.
+  After the update it pushes the new prices to the website (see above).
   Check it: `Get-ScheduledTaskInfo -TaskName "Haraa PC Builder - update prices"`; remove it: `Unregister-ScheduledTask`.
 - By hand: `update.bat` → `scrape.py` (in-stock prices from the stores) + `parts.py` (parse → `docs/data.js`)
 - Open `docs/index.html`, or preview `pc-builder` in `E:\مونتاج\.claude\launch.json` (port 8767)
